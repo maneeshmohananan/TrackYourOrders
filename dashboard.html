@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato Food Expense Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">Z</div>
+                <h1 class="logo-text">Expense</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Overview</span>
+                </div>
+            </nav>
+
+            <div class="date-filter">
+                <h3>Filter by Year</h3>
+                <select id="year-filter">
+                    <option value="all">All Time</option>
+                    <!-- Populated dynamically -->
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h2>Dashboard overview</h2>
+                <div class="user-profile">
+                    <div class="status-badge" id="sync-status">
+                        <span class="pulse"></span>
+                        <span id="sync-text">Checking login...</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Loading overlay -->
+            <div id="loading-overlay" class="loading-overlay active">
+                <div class="spinner"></div>
+                <h3 id="loading-msg">Fetching your Zomato history...</h3>
+                <p id="loading-submsg">This might take a minute depending on your order volume.</p>
+                <div class="progress-container">
+                    <div class="progress-bar" id="sync-progress"></div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div id="dashboard-content" class="dashboard-content hidden">
+                <div class="summary-cards">
+                    <div class="card glass-card">
+                        <div class="card-icon spend-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="card-info">
+                            <h3>Total Spent</h3>
+                            <h2 id="total-spent">₹0</h2>
+                        </div>
+                    </div>
+
+                    <div class="card glass-card">
+                        <div class="card-icon order-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                            </svg>
+                        </div>
+                        <div class="card-info">
+                            <h3>Total Orders</h3>
+                            <h2 id="total-orders">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="card glass-card">
+                        <div class="card-icon avg-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="card-info">
+                            <h3>Avg Order Value</h3>
+                            <h2 id="avg-order-value">₹0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-row">
+                    <!-- Left Column: Chart -->
+                    <div class="chart-container glass-card">
+                        <h3 class="section-title">Monthly Spending</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="monthly-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Top Restaurants -->
+                    <div class="top-restaurants glass-card">
+                        <h3 class="section-title">Top 10 Restaurants</h3>
+                        <ul class="restaurant-list" id="top-restaurants-list">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="fetcher.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

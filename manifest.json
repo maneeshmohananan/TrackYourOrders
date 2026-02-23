@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Zomato Food Expense Calculator",
+  "version": "1.0",
+  "description": "Calculate your total lifetime spending on Zomato with a beautiful dashboard.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.zomato.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Zomato Expense Calculator"
+  }
+}
